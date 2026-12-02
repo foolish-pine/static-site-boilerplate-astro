@@ -4,15 +4,19 @@
   "osvVulnerabilityAlerts": true,
   "prConcurrentLimit": 1,
   "prHourlyLimit": 0,
-  "rebaseWhen": "never",
+  "rebaseWhen": "automerging",
   "major": {
     "dependencyDashboardApproval": true
   },
   "packageRules": [
     {
-      "matchDatasources": ["npm", "github-tags"],
       "matchUpdateTypes": ["major", "minor", "patch", "digest"],
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "automerge": true,
+      "platformAutomerge": false
     }
   ]
 }
