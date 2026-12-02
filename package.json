@@ -35,7 +35,7 @@
     "eslint-plugin-astro": "3.2.1",
     "eslint-plugin-simple-import-sort": "14.0.0",
     "globals": "17.14.0",
-    "lefthook": "2.2.2",
+    "lefthook": "2.2.3",
     "npm-run-all2": "9.1.0",
     "postcss-preset-env": "11.6.3",
     "prettier": "3.10.1",
