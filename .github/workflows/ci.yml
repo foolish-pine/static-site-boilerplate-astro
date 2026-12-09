@@ -3,40 +3,56 @@ on:
   push:
     branches: [main]
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   ci:
     name: CI
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up mise
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           minimum_release_age: "7d"
-      - name: Get pnpm store path
-        id: pnpm-store
-        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
-      - name: Restore pnpm cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - name: Get pnpm directories
+        id: pnpm-dirs
+        run: |
+          echo "store=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+          echo "cache=$(pnpm cache path)" >> "$GITHUB_OUTPUT"
+      - name: Restore pnpm store
+        id: pnpm-store-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ steps.pnpm-store.outputs.path }}
-          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          path: ${{ steps.pnpm-dirs.outputs.store }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: |
-            pnpm-${{ runner.os }}-
-      - name: Restore Astro build cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+            pnpm-store-${{ runner.os }}-
+      - name: Restore lockfile verification log
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-dirs.outputs.cache }}/lockfile-verified.jsonl
+          key: pnpm-lockfile-verified-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Restore Astro cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .astro-cache
-          key: astro-build-${{ runner.os }}-${{ github.sha }}
+          key: astro-${{ runner.os }}-${{ github.sha }}
           restore-keys: |
-            astro-build-${{ runner.os }}-
+            astro-${{ runner.os }}-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Build site
-        run: pnpm run build
       - name: Lint files
-        run: pnpm run lint
+        run: pnpm lint
+      - name: Build site
+        run: pnpm build
+      - name: Prune pnpm store
+        if: steps.pnpm-store-cache.outputs.cache-hit != 'true'
+        run: pnpm store prune --yes
