@@ -5,23 +5,13 @@
     "游ゴシック", "Yu Gothic";
 }
 
-html {
-  overflow: hidden auto;
-}
-
 body {
   font-family: var(--font-base), sans-serif;
   font-size: 1rem;
-  line-height: 1;
   color: var(--color-text-base);
   text-autospace: normal;
   line-break: strict;
-  word-break: normal;
   overflow-wrap: anywhere;
-}
-
-li {
-  list-style: none;
 }
 
 img {
@@ -30,33 +20,22 @@ img {
   height: auto;
 }
 
-dialog {
-  width: unset;
-  max-width: unset;
-  height: unset;
-  max-height: unset;
-  padding: unset;
-  overflow: unset;
-  color: unset;
-  background-color: unset;
-  border: unset;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after,
   *::backdrop {
     scroll-behavior: auto !important;
-    transition: none !important;
-    animation: none !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
-}
 
-/* stylelint-disable-next-line media-feature-name-no-vendor-prefix */
-@media screen and (-webkit-min-device-pixel-ratio: 0) {
-  /* Sharpen downscaled images in Chrome, which otherwise blurs them. */
-  img {
-    image-rendering: -webkit-optimize-contrast;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
