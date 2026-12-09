@@ -1,21 +1,19 @@
 # build output
 dist/
 
+# generated types
+.astro/
+
+# build cache
+.astro-cache/
+
 # dependencies
 node_modules/
 
-# logs
-npm-debug.log*
-
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# macOS
 .DS_Store
-
-# auto-generated files
-.astro/
-
-# astro build cache
-.astro-cache/
