@@ -12,11 +12,14 @@ An [Astro](https://astro.build/) starter kit for static site development.
 
 ## Requirements
 
-- [Volta](https://volta.sh/)
+- [mise](https://mise.jdx.dev/)
 
 ## Setup
 
 ```bash
+# Install Node.js
+mise install
+
 # Install dependencies
 npm i
 

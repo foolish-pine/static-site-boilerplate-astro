@@ -46,8 +46,5 @@
     "stylelint-config-standard": "41.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"
-  },
-  "volta": {
-    "node": "26.14.0"
   }
 }
