@@ -8,7 +8,7 @@ An [Astro](https://astro.build/) starter kit for static site development.
 - [TypeScript](https://www.typescriptlang.org/) for type checking
 - [ESLint](https://eslint.org/) / [Stylelint](https://stylelint.io/) / [Prettier](https://prettier.io/) for linting and formatting
 - [Lefthook](https://github.com/evilmartians/lefthook) for pre-commit linting
-- [GitHub Actions](https://github.com/features/actions) for PR linting
+- [GitHub Actions](https://github.com/features/actions) for linting and building on pull requests and pushes to `main`
 
 ## Requirements
 
@@ -26,6 +26,8 @@ pnpm i
 # Set up Git hooks
 pnpm exec lefthook install
 ```
+
+Then set `site` in `astro.config.ts` to your site URL. The sitemap and `robots.txt` are generated from it.
 
 ## Commands
 
