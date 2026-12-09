@@ -29,14 +29,13 @@ pnpm exec lefthook install
 
 ## Commands
 
-| Command            | Description               |
-| ------------------ | ------------------------- |
-| `pnpm start`       | Start dev server          |
-| `pnpm run build`   | Production build          |
-| `pnpm run preview` | Preview build output      |
-| `pnpm run check`   | Run type checking         |
-| `pnpm run lint`    | Run linters               |
-| `pnpm run fix`     | Run linters with auto-fix |
+| Command        | Description                   |
+| -------------- | ----------------------------- |
+| `pnpm dev`     | Start dev server              |
+| `pnpm build`   | Production build              |
+| `pnpm preview` | Preview build output          |
+| `pnpm lint`    | Run type checking and linters |
+| `pnpm fix`     | Run linters with auto-fix     |
 
 ## Recommended IDE
 

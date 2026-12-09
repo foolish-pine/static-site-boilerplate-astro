@@ -6,19 +6,18 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "start": "astro dev",
+    "dev": "astro dev --open",
     "build": "astro build",
-    "preview": "astro preview",
-    "check": "run-p check:*",
-    "check:astro": "astro check",
+    "preview": "astro preview --open",
     "lint": "run-p lint:*",
-    "lint:eslint": "eslint '**/*.{astro,js,mjs,ts}'",
-    "lint:stylelint": "stylelint '**/*.{astro,css}'",
+    "lint:astro": "astro check",
+    "lint:eslint": "eslint .",
     "lint:prettier": "prettier . --check",
-    "fix": "run-s fix:{eslint,stylelint,prettier}",
-    "fix:eslint": "pnpm run lint:eslint --fix",
-    "fix:stylelint": "pnpm run lint:stylelint --fix",
-    "fix:prettier": "pnpm run lint:prettier --write"
+    "lint:stylelint": "stylelint \"src/**/*.{css,astro}\"",
+    "fix": "run-s fix:eslint fix:stylelint fix:prettier",
+    "fix:eslint": "pnpm lint:eslint --fix",
+    "fix:prettier": "pnpm lint:prettier --write",
+    "fix:stylelint": "pnpm lint:stylelint --fix"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.1.4",
