@@ -1,8 +1,10 @@
+import type { Config } from "stylelint";
+
 export default {
   extends: [
     "stylelint-config-standard",
+    "stylelint-config-html/astro",
     "stylelint-config-recess-order",
-    "stylelint-config-html",
   ],
   rules: {
     "keyframes-name-pattern": null,
@@ -15,5 +17,4 @@ export default {
       },
     ],
   },
-  ignoreFiles: ["dist/**", "**/node_modules/**"],
-};
+} satisfies Config;
