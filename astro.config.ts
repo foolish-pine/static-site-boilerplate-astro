@@ -2,17 +2,11 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import robotsTxt from "astro-robots-txt";
 
-// https://astro.build/config
 export default defineConfig({
-  site: "https://www.my-site.dev", // set your site URL.
-  base: "/",
+  site: "https://example.com", // set your site URL.
+  trailingSlash: "always",
   cacheDir: ".astro-cache",
-  prefetch: {
-    prefetchAll: true,
-  },
-  server: {
-    host: true,
-    open: true,
-  },
+  prefetch: { prefetchAll: true },
   integrations: [sitemap(), robotsTxt()],
+  image: { layout: "constrained" },
 });
