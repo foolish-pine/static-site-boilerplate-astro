@@ -1,18 +1,20 @@
 pre-commit:
-  parallel: true
+  piped: true
   jobs:
-    - name: lint-and-format
-      group:
-        piped: true
-        jobs:
-          - group:
-              parallel: true
-              jobs:
-                - run: pnpm exec eslint {staged_files} --fix
-                  glob: "*.{astro,js,mjs,ts}"
-                - run: pnpm exec stylelint {staged_files} --fix
-                  glob: "*.{astro,css}"
-          - run: pnpm exec prettier {staged_files} --write --check --ignore-unknown
-    - name: validate-astro
+    - name: eslint
+      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
+      glob: "*.{astro,ts}"
+      stage_fixed: true
+    - name: stylelint
+      run: pnpm exec stylelint --fix {staged_files}
+      glob: "src/**/*.{css,astro}"
+      stage_fixed: true
+    - name: prettier
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: astro-check
       run: pnpm exec astro check
-      glob: "*.{astro,js,mjs,ts}"
+      glob: "*.{astro,ts}"
+    - name: actionlint
+      run: mise exec -- actionlint {staged_files}
+      glob: ".github/workflows/*.{yml,yaml}"
