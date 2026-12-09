@@ -17,26 +17,26 @@ An [Astro](https://astro.build/) starter kit for static site development.
 ## Setup
 
 ```bash
-# Install Node.js
+# Install Node.js and pnpm
 mise install
 
 # Install dependencies
-npm i
+pnpm i
 
 # Set up Git hooks
-npx lefthook install
+pnpm exec lefthook install
 ```
 
 ## Commands
 
-| Command           | Description               |
-| ----------------- | ------------------------- |
-| `npm start`       | Start dev server          |
-| `npm run build`   | Production build          |
-| `npm run preview` | Preview build output      |
-| `npm run check`   | Run type checking         |
-| `npm run lint`    | Run linters               |
-| `npm run fix`     | Run linters with auto-fix |
+| Command            | Description               |
+| ------------------ | ------------------------- |
+| `pnpm start`       | Start dev server          |
+| `pnpm run build`   | Production build          |
+| `pnpm run preview` | Preview build output      |
+| `pnpm run check`   | Run type checking         |
+| `pnpm run lint`    | Run linters               |
+| `pnpm run fix`     | Run linters with auto-fix |
 
 ## Recommended IDE
 

@@ -1,0 +1,4 @@
+allowBuilds:
+  lefthook: false
+  sharp: false
+minimumReleaseAge: 10080

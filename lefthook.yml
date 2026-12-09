@@ -8,11 +8,11 @@ pre-commit:
           - group:
               parallel: true
               jobs:
-                - run: npx eslint {staged_files} --fix
+                - run: pnpm exec eslint {staged_files} --fix
                   glob: "*.{astro,js,mjs,ts}"
-                - run: npx stylelint {staged_files} --fix
+                - run: pnpm exec stylelint {staged_files} --fix
                   glob: "*.{astro,css}"
-          - run: npx prettier {staged_files} --write --check --ignore-unknown
+          - run: pnpm exec prettier {staged_files} --write --check --ignore-unknown
     - name: validate-astro
-      run: npx astro check
+      run: pnpm exec astro check
       glob: "*.{astro,js,mjs,ts}"

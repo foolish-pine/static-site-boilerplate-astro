@@ -16,9 +16,9 @@
     "lint:stylelint": "stylelint '**/*.{astro,css}'",
     "lint:prettier": "prettier . --check",
     "fix": "run-s fix:{eslint,stylelint,prettier}",
-    "fix:eslint": "npm run lint:eslint -- --fix",
-    "fix:stylelint": "npm run lint:stylelint -- --fix",
-    "fix:prettier": "npm run lint:prettier -- --write"
+    "fix:eslint": "pnpm run lint:eslint --fix",
+    "fix:stylelint": "pnpm run lint:stylelint --fix",
+    "fix:prettier": "pnpm run lint:prettier --write"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.1.4",
@@ -46,5 +46,11 @@
     "stylelint-config-standard": "41.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
   }
 }
