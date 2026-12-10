@@ -2,4 +2,4 @@
 node = "26.14.0"
 pnpm = "12.26.0"
 actionlint = "1.7.12"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
