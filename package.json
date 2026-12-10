@@ -39,7 +39,7 @@
     "postcss-preset-env": "11.6.3",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
-    "stylelint": "18.1.0",
+    "stylelint": "18.2.0",
     "stylelint-config-html": "2.0.0",
     "stylelint-config-recess-order": "7.10.2",
     "stylelint-config-standard": "41.1.0",
